@@ -1,0 +1,122 @@
+import { useEffect, useState } from 'react'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { createFileRoute, useNavigate } from '@tanstack/react-router'
+import { toast } from 'sonner'
+
+import { CalendarGrid } from '#/components/calendar/CalendarGrid'
+import { CalendarHeader } from '#/components/calendar/CalendarHeader'
+import { EntryDetailDialog } from '#/components/calendar/EntryDetailDialog'
+import { AppHeader } from '#/components/layout/AppHeader'
+import type { Entry } from '#/db/schema'
+import { deleteEntry, getEntriesByMonth } from '#/server/entries'
+
+export const Route = createFileRoute('/')({
+  component: Home,
+})
+
+function Home() {
+  const navigate = useNavigate()
+  const queryClient = useQueryClient()
+
+  const now = new Date()
+  const [year, setYear] = useState(now.getFullYear())
+  const [month, setMonth] = useState(now.getMonth())
+  const [selectedEntry, setSelectedEntry] = useState<Entry | null>(null)
+
+  const entriesQuery = useQuery({
+    queryKey: ['entries', year, month],
+    queryFn: () => getEntriesByMonth({ data: { year, month } }),
+    staleTime: 1000 * 60 * 5,
+    refetchOnWindowFocus: false,
+    placeholderData: (previousData) => previousData,
+  })
+
+  const deleteMutation = useMutation({
+    mutationFn: (id: number) => deleteEntry({ data: { id } }),
+    onSuccess: () => {
+      toast.success('Entry deleted')
+      setSelectedEntry(null)
+      queryClient.invalidateQueries({ queryKey: ['entries'] })
+    },
+    onError: () => {
+      toast.error('Failed to delete entry')
+    },
+  })
+
+  function handlePrevMonth() {
+    if (month === 0) {
+      setYear((y) => y - 1)
+      setMonth(11)
+    } else {
+      setMonth((m) => m - 1)
+    }
+  }
+
+  function handleNextMonth() {
+    if (month === 11) {
+      setYear((y) => y + 1)
+      setMonth(0)
+    } else {
+      setMonth((m) => m + 1)
+    }
+  }
+
+  function handleToday() {
+    const today = new Date()
+    setYear(today.getFullYear())
+    setMonth(today.getMonth())
+  }
+
+  useEffect(() => {
+    function onKeyDown(e: KeyboardEvent) {
+      if (selectedEntry) return
+      if (e.key === 'ArrowLeft') handlePrevMonth()
+      if (e.key === 'ArrowRight') handleNextMonth()
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [selectedEntry, month])
+
+  return (
+    <div className="flex min-h-screen flex-col bg-background">
+      <AppHeader />
+
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 py-6 sm:px-6">
+        <CalendarHeader
+          year={year}
+          month={month}
+          onPrevMonth={handlePrevMonth}
+          onNextMonth={handleNextMonth}
+          onToday={handleToday}
+          onSelectMonth={setMonth}
+          onSelectYear={setYear}
+        />
+
+        <CalendarGrid
+          year={year}
+          month={month}
+          entries={entriesQuery.data ?? []}
+          isLoading={entriesQuery.isLoading}
+          onSelectEmptyDate={(isoDate) =>
+            navigate({ to: '/new', search: { date: isoDate } })
+          }
+          onSelectEntry={(entry) => setSelectedEntry(entry)}
+        />
+      </main>
+
+      <EntryDetailDialog
+        entry={selectedEntry}
+        open={Boolean(selectedEntry)}
+        isDeleting={deleteMutation.isPending}
+        onOpenChange={(open) => {
+          if (!open) setSelectedEntry(null)
+        }}
+        onEdit={(entry) => {
+          setSelectedEntry(null)
+          navigate({ to: '/new', search: { date: entry.date } })
+        }}
+        onDelete={(id) => deleteMutation.mutate(id)}
+      />
+    </div>
+  )
+}
