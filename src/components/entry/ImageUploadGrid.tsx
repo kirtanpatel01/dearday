@@ -1,5 +1,6 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { ImagePlusIcon, XIcon } from 'lucide-react'
+import { toast } from 'sonner'
 
 import { AspectRatio } from '#/components/ui/aspect-ratio'
 import { Button } from '#/components/ui/button'
@@ -11,11 +12,13 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from '#/components/ui/empty'
+import { Spinner } from '#/components/ui/spinner'
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from '#/components/ui/tooltip'
+import { uploadImage } from '#/server/media'
 
 interface ImageUploadGridProps {
   images: string[]
@@ -23,18 +26,17 @@ interface ImageUploadGridProps {
   onRemoveImage: (index: number) => void
 }
 
-function readFilesAsDataUrls(files: FileList): Promise<string[]> {
-  return Promise.all(
-    Array.from(files).map(
-      (file) =>
-        new Promise<string>((resolve, reject) => {
-          const reader = new FileReader()
-          reader.onload = () => resolve(String(reader.result))
-          reader.onerror = () => reject(reader.error)
-          reader.readAsDataURL(file)
-        }),
-    ),
-  )
+function readFileAsBase64(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => {
+      const result = String(reader.result)
+      const base64 = result.split(',')[1] ?? ''
+      resolve(base64)
+    }
+    reader.onerror = () => reject(reader.error)
+    reader.readAsDataURL(file)
+  })
 }
 
 export function ImageUploadGrid({
@@ -43,13 +45,36 @@ export function ImageUploadGrid({
   onRemoveImage,
 }: ImageUploadGridProps) {
   const inputRef = useRef<HTMLInputElement>(null)
+  const [isUploading, setIsUploading] = useState(false)
 
   async function handleFileChange(event: React.ChangeEvent<HTMLInputElement>) {
     const files = event.target.files
     if (!files || files.length === 0) return
-    const dataUrls = await readFilesAsDataUrls(files)
-    onAddImages(dataUrls)
-    event.target.value = ''
+
+    setIsUploading(true)
+    try {
+      const uploadedUrls = await Promise.all(
+        Array.from(files).map(async (file) => {
+          const base64 = await readFileAsBase64(file)
+          const result = await uploadImage({
+            data: {
+              fileName: file.name,
+              contentType: file.type || 'image/jpeg',
+              base64,
+            },
+          })
+          return result.url
+        }),
+      )
+      onAddImages(uploadedUrls)
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : 'Failed to upload image',
+      )
+    } finally {
+      setIsUploading(false)
+      event.target.value = ''
+    }
   }
 
   return (
@@ -71,17 +96,22 @@ export function ImageUploadGrid({
             </EmptyMedia>
             <EmptyTitle>No photos attached</EmptyTitle>
             <EmptyDescription>
-              Select one or more images from your device (stored locally for now).
+              Select one or more images from your device to upload.
             </EmptyDescription>
           </EmptyHeader>
           <EmptyContent>
             <Button
               type="button"
               variant="outline"
+              disabled={isUploading}
               onClick={() => inputRef.current?.click()}
             >
-              <ImagePlusIcon data-icon="inline-start" />
-              Add Images
+              {isUploading ? (
+                <Spinner data-icon="inline-start" />
+              ) : (
+                <ImagePlusIcon data-icon="inline-start" />
+              )}
+              {isUploading ? 'Uploading...' : 'Add Images'}
             </Button>
           </EmptyContent>
         </Empty>
@@ -124,10 +154,15 @@ export function ImageUploadGrid({
               type="button"
               variant="outline"
               size="sm"
+              disabled={isUploading}
               onClick={() => inputRef.current?.click()}
             >
-              <ImagePlusIcon data-icon="inline-start" />
-              Add More Images
+              {isUploading ? (
+                <Spinner data-icon="inline-start" />
+              ) : (
+                <ImagePlusIcon data-icon="inline-start" />
+              )}
+              {isUploading ? 'Uploading...' : 'Add More Images'}
             </Button>
           </div>
         </div>
