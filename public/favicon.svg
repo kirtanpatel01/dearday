@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <style>
+    .mark { stroke: #18181b; }
+    .sun { fill: #18181b; }
+    @media (prefers-color-scheme: dark) {
+      .mark { stroke: #fafafa; }
+      .sun { fill: #fafafa; }
+    }
+  </style>
+  <path
+    class="mark"
+    d="M4 5.5H15C22.18 5.5 28 10.87 28 17.5C28 24.13 22.18 29.5 15 29.5H4V5.5Z"
+    stroke-width="2.25"
+    stroke-linejoin="round"
+  />
+  <path
+    class="mark"
+    d="M8.5 20.5H23"
+    stroke-width="1.75"
+    stroke-linecap="round"
+  />
+  <path
+    class="sun"
+    d="M11.5 20.5C11.5 17.74 13.74 15.5 16.5 15.5C19.26 15.5 21.5 17.74 21.5 20.5"
+  />
+  <path
+    class="mark"
+    d="M16.5 11.25V12.75M11.75 13.25L12.8 14.3M21.25 13.25L20.2 14.3"
+    stroke-width="1.75"
+    stroke-linecap="round"
+  />
+</svg>

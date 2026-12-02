@@ -54,42 +54,29 @@ export function EntryDetailDialog({
 }: EntryDetailDialogProps) {
   if (!entry) return null
 
+  const hasImages = entry.images.length > 0
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-xl">
-        <DialogHeader>
-          <div className="flex items-center gap-2">
-            <Badge variant="secondary">{entry.date}</Badge>
-          </div>
-          <DialogTitle>{formatDisplayDate(entry.date)}</DialogTitle>
-          <DialogDescription>
-            Journal entry saved for this day.
-          </DialogDescription>
-        </DialogHeader>
-
-        <Separator />
-
-        <div className="flex flex-col gap-4">
-          <ScrollArea className="max-h-48 pr-3">
-            <p className="whitespace-pre-wrap text-sm leading-relaxed text-foreground">
-              {entry.content}
-            </p>
-          </ScrollArea>
-
-          {entry.images.length > 0 && (
-            <div className="px-6 sm:px-8">
-              <Carousel opts={{ align: 'start' }} className="w-full">
+      <DialogContent>
+        <div
+          className={
+            hasImages
+              ? 'grid md:grid-cols-[1.2fr_1fr]'
+              : 'flex flex-col gap-4'
+          }
+        >
+          {hasImages && (
+            <div className="relative flex items-center justify-center bg-muted/60 p-4 md:min-h-[420px] md:border-r md:p-6">
+              <Carousel opts={{ align: 'start' }}>
                 <CarouselContent>
                   {entry.images.map((src, index) => (
                     <CarouselItem key={`${entry.id}-img-${index}`}>
-                      <AspectRatio
-                        ratio={16 / 9}
-                        className="overflow-hidden rounded-md border bg-muted"
-                      >
+                      <AspectRatio ratio={4 / 3}>
                         <img
                           src={src}
                           alt={`Entry attachment ${index + 1}`}
-                          className="size-full object-cover"
+                          className="size-full rounded-lg border object-cover"
                         />
                       </AspectRatio>
                     </CarouselItem>
@@ -104,44 +91,72 @@ export function EntryDetailDialog({
               </Carousel>
             </div>
           )}
+
+          <div
+            className={
+              hasImages ? 'flex flex-col justify-between p-6' : 'contents'
+            }
+          >
+            <div className="flex flex-col gap-4">
+              <DialogHeader>
+                <div className="flex items-center gap-2">
+                  <Badge variant="secondary">{entry.date}</Badge>
+                </div>
+                <DialogTitle>{formatDisplayDate(entry.date)}</DialogTitle>
+                <DialogDescription>
+                  Journal entry saved for this day.
+                </DialogDescription>
+              </DialogHeader>
+
+              <Separator />
+
+              <ScrollArea>
+                <p className="whitespace-pre-wrap text-sm leading-relaxed text-foreground">
+                  {entry.content}
+                </p>
+              </ScrollArea>
+            </div>
+
+            <div className="mt-4 flex flex-col gap-4">
+              <Separator />
+
+              <DialogFooter>
+                <AlertDialog>
+                  <AlertDialogTrigger asChild>
+                    <Button variant="destructive" disabled={isDeleting}>
+                      {isDeleting ? (
+                        <Spinner data-icon="inline-start" />
+                      ) : (
+                        <Trash2Icon data-icon="inline-start" />
+                      )}
+                      Delete
+                    </Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent>
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>Delete this entry?</AlertDialogTitle>
+                      <AlertDialogDescription>
+                        This will permanently remove your journal entry and
+                        images for {formatDisplayDate(entry.date)}.
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>Cancel</AlertDialogCancel>
+                      <AlertDialogAction onClick={() => onDelete(entry.id)}>
+                        Delete
+                      </AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
+
+                <Button onClick={() => onEdit(entry)}>
+                  <PencilIcon data-icon="inline-start" />
+                  Edit
+                </Button>
+              </DialogFooter>
+            </div>
+          </div>
         </div>
-
-        <Separator />
-
-        <DialogFooter className="flex-row justify-between sm:justify-between">
-          <AlertDialog>
-            <AlertDialogTrigger asChild>
-              <Button variant="destructive" disabled={isDeleting}>
-                {isDeleting ? (
-                  <Spinner data-icon="inline-start" />
-                ) : (
-                  <Trash2Icon data-icon="inline-start" />
-                )}
-                Delete
-              </Button>
-            </AlertDialogTrigger>
-            <AlertDialogContent>
-              <AlertDialogHeader>
-                <AlertDialogTitle>Delete this entry?</AlertDialogTitle>
-                <AlertDialogDescription>
-                  This will permanently remove your journal entry and images for{' '}
-                  {formatDisplayDate(entry.date)}.
-                </AlertDialogDescription>
-              </AlertDialogHeader>
-              <AlertDialogFooter>
-                <AlertDialogCancel>Cancel</AlertDialogCancel>
-                <AlertDialogAction onClick={() => onDelete(entry.id)}>
-                  Delete
-                </AlertDialogAction>
-              </AlertDialogFooter>
-            </AlertDialogContent>
-          </AlertDialog>
-
-          <Button onClick={() => onEdit(entry)}>
-            <PencilIcon data-icon="inline-start" />
-            Edit
-          </Button>
-        </DialogFooter>
       </DialogContent>
     </Dialog>
   )

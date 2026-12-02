@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { CalendarIcon, SaveIcon } from 'lucide-react'
+import { SaveIcon } from 'lucide-react'
 
 import { ImageUploadGrid } from '#/components/entry/ImageUploadGrid'
-import { Badge } from '#/components/ui/badge'
+import { VideoUploadGrid } from '#/components/entry/VideoUploadGrid'
 import { Button } from '#/components/ui/button'
 import {
   Card,
@@ -14,13 +14,11 @@ import {
 } from '#/components/ui/card'
 import {
   Field,
-  FieldDescription,
   FieldError,
-  FieldGroup,
-  FieldLabel,
 } from '#/components/ui/field'
-import { Separator } from '#/components/ui/separator'
 import { Spinner } from '#/components/ui/spinner'
+import { Separator } from '#/components/ui/separator'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '#/components/ui/tabs'
 import { Textarea } from '#/components/ui/textarea'
 import { formatDisplayDate } from '#/lib/date'
 
@@ -45,6 +43,7 @@ export function EntryForm({
 }: EntryFormProps) {
   const [content, setContent] = useState(initialContent)
   const [images, setImages] = useState<string[]>(initialImages)
+  const [videos, setVideos] = useState<string[]>([])
   const [error, setError] = useState<string | null>(null)
 
   function handleSubmit(event: React.FormEvent) {
@@ -54,20 +53,21 @@ export function EntryForm({
       return
     }
     setError(null)
-    onSave({ date, content: content.trim(), images })
+    onSave({ date, content: content.trim(), images: [...images, ...videos] })
   }
 
+  const wordCount = content.trim() ? content.trim().split(/\s+/).length : 0
+
   return (
-    <Card>
-      <form onSubmit={handleSubmit}>
+    <form onSubmit={handleSubmit}>
+      <Card>
         <CardHeader>
-          <div className="flex items-center gap-2">
-            <Badge variant="secondary" className="gap-1.5">
-              <CalendarIcon className="size-3" />
-              <span>{date}</span>
-            </Badge>
+          <div className="flex items-center justify-between gap-2">
+            <CardTitle>{formatDisplayDate(date)}</CardTitle>
+            <span className="text-xs text-muted-foreground">
+              {wordCount} {wordCount === 1 ? 'word' : 'words'}
+            </span>
           </div>
-          <CardTitle>{formatDisplayDate(date)}</CardTitle>
           <CardDescription>
             {isEdit
               ? 'Update your journal entry and photos for this day.'
@@ -75,50 +75,57 @@ export function EntryForm({
           </CardDescription>
         </CardHeader>
 
-        <Separator />
-
-        <CardContent className="py-6">
-          <FieldGroup>
+        <CardContent>
+          <div className="grid items-start gap-6 lg:grid-cols-[1.5fr_1fr]">
             <Field data-invalid={Boolean(error) || undefined}>
-              <FieldLabel htmlFor="entry-content">Journal Entry</FieldLabel>
               <Textarea
                 id="entry-content"
                 placeholder="How was your day?"
-                rows={6}
                 value={content}
                 aria-invalid={Boolean(error) || undefined}
                 onChange={(e) => {
                   setContent(e.target.value)
                   if (error) setError(null)
                 }}
+                className="h-80 resize-none"
               />
-              {error ? (
-                <FieldError>{error}</FieldError>
-              ) : (
-                <FieldDescription>
-                  Your entry will be saved to your Dearday calendar.
-                </FieldDescription>
-              )}
+              {error && <FieldError>{error}</FieldError>}
             </Field>
 
-            <Field>
-              <FieldLabel>Photos</FieldLabel>
-              <ImageUploadGrid
-                images={images}
-                onAddImages={(newImages) =>
-                  setImages((prev) => [...prev, ...newImages])
-                }
-                onRemoveImage={(index) =>
-                  setImages((prev) => prev.filter((_, i) => i !== index))
-                }
-              />
-            </Field>
-          </FieldGroup>
+            <Tabs defaultValue="images">
+              <TabsList>
+                <TabsTrigger value="images">Images</TabsTrigger>
+                <TabsTrigger value="videos">Videos</TabsTrigger>
+              </TabsList>
+              <TabsContent value="images">
+                <ImageUploadGrid
+                  images={images}
+                  onAddImages={(newImages) =>
+                    setImages((prev) => [...prev, ...newImages])
+                  }
+                  onRemoveImage={(index) =>
+                    setImages((prev) => prev.filter((_, i) => i !== index))
+                  }
+                />
+              </TabsContent>
+              <TabsContent value="videos">
+                <VideoUploadGrid
+                  videos={videos}
+                  onAddVideos={(newVideos) =>
+                    setVideos((prev) => [...prev, ...newVideos])
+                  }
+                  onRemoveVideo={(index) =>
+                    setVideos((prev) => prev.filter((_, i) => i !== index))
+                  }
+                />
+              </TabsContent>
+            </Tabs>
+          </div>
         </CardContent>
 
         <Separator />
 
-        <CardFooter className="justify-end gap-2 pt-4">
+        <CardFooter className="justify-end gap-2">
           <Button type="button" variant="outline" onClick={onCancel}>
             Cancel
           </Button>
@@ -131,7 +138,7 @@ export function EntryForm({
             {isSaving ? 'Saving...' : 'Save'}
           </Button>
         </CardFooter>
-      </form>
-    </Card>
+      </Card>
+    </form>
   )
 }

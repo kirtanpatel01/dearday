@@ -7,35 +7,28 @@ export function DeardayLogo({ className }: { className?: string }) {
       aria-label="Dearday"
       className={className}
     >
-      {/* Custom calendar-journal page mark */}
-      <rect
-        x="2"
-        y="5"
-        width="26"
-        height="26"
-        rx="6"
+      {/* Distinctive 'D' + rising sun / horizon mark */}
+      <path
+        d="M4 5.5H15C22.18 5.5 28 10.87 28 17.5C28 24.13 22.18 29.5 15 29.5H4V5.5Z"
         stroke="currentColor"
-        strokeWidth="2"
+        strokeWidth="2.25"
+        strokeLinejoin="round"
       />
       <path
-        d="M2 12.5H28"
+        d="M8.5 20.5H23"
         stroke="currentColor"
         strokeWidth="1.75"
-      />
-      <path
-        d="M9.5 2.5V7.5M20.5 2.5V7.5"
-        stroke="currentColor"
-        strokeWidth="2"
         strokeLinecap="round"
       />
-      {/* Stylized 'D' / day-dot inside the page */}
-      <circle cx="15" cy="21" r="3.25" fill="currentColor" />
       <path
-        d="M11 26.5H19"
+        d="M11.5 20.5C11.5 17.74 13.74 15.5 16.5 15.5C19.26 15.5 21.5 17.74 21.5 20.5"
+        fill="currentColor"
+      />
+      <path
+        d="M16.5 11.25V12.75M11.75 13.25L12.8 14.3M21.25 13.25L20.2 14.3"
         stroke="currentColor"
-        strokeWidth="1.5"
+        strokeWidth="1.75"
         strokeLinecap="round"
-        opacity="0.45"
       />
 
       {/* Bespoke 'Dearday' wordmark */}
