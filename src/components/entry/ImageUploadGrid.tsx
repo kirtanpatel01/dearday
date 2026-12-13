@@ -89,7 +89,7 @@ export function ImageUploadGrid({
       />
 
       {images.length === 0 ? (
-        <Empty className="border">
+        <Empty>
           <EmptyHeader>
             <EmptyMedia variant="icon">
               <ImagePlusIcon />

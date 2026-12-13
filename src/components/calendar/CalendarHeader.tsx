@@ -53,7 +53,7 @@ export function CalendarHeader({
           value={String(month)}
           onValueChange={(value) => onSelectMonth(Number(value))}
         >
-          <SelectTrigger className="flex-1 sm:w-[130px] sm:flex-none" aria-label="Select month">
+          <SelectTrigger aria-label="Select month">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -71,7 +71,7 @@ export function CalendarHeader({
           value={String(year)}
           onValueChange={(value) => onSelectYear(Number(value))}
         >
-          <SelectTrigger className="w-[96px]" aria-label="Select year">
+          <SelectTrigger aria-label="Select year">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -97,7 +97,7 @@ export function CalendarHeader({
                 <ChevronLeftIcon />
               </Button>
             </TooltipTrigger>
-            <TooltipContent className="flex items-center gap-1.5">
+            <TooltipContent>
               <span>Previous month</span>
               <Kbd>←</Kbd>
             </TooltipContent>
@@ -118,7 +118,7 @@ export function CalendarHeader({
                 <ChevronRightIcon />
               </Button>
             </TooltipTrigger>
-            <TooltipContent className="flex items-center gap-1.5">
+            <TooltipContent>
               <span>Next month</span>
               <Kbd>→</Kbd>
             </TooltipContent>

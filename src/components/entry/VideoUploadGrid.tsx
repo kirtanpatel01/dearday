@@ -89,7 +89,7 @@ export function VideoUploadGrid({
       />
 
       {videos.length === 0 ? (
-        <Empty className="border">
+        <Empty>
           <EmptyHeader>
             <EmptyMedia variant="icon">
               <VideoIcon />

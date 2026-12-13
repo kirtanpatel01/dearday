@@ -125,18 +125,20 @@ export function EntryForm({
 
         <Separator />
 
-        <CardFooter className="justify-end gap-2">
-          <Button type="button" variant="outline" onClick={onCancel}>
-            Cancel
-          </Button>
-          <Button type="submit" disabled={isSaving}>
-            {isSaving ? (
-              <Spinner data-icon="inline-start" />
-            ) : (
-              <SaveIcon data-icon="inline-start" />
-            )}
-            {isSaving ? 'Saving...' : 'Save'}
-          </Button>
+        <CardFooter>
+          <div className="flex w-full justify-end gap-2">
+            <Button type="button" variant="outline" onClick={onCancel}>
+              Cancel
+            </Button>
+            <Button type="submit" disabled={isSaving}>
+              {isSaving ? (
+                <Spinner data-icon="inline-start" />
+              ) : (
+                <SaveIcon data-icon="inline-start" />
+              )}
+              {isSaving ? 'Saving...' : 'Save'}
+            </Button>
+          </div>
         </CardFooter>
       </Card>
     </form>
