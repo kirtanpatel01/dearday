@@ -9,6 +9,8 @@ import {
   PopoverContent,
 } from '#/components/ui/popover'
 import { Spinner } from '#/components/ui/spinner'
+import { UserAvatar } from '#/components/ui/user-avatar'
+import { useUserAvatars } from '#/hooks/use-avatar'
 import { cn } from '#/lib/utils'
 import { searchUsersForInvite } from '#/server/shares'
 
@@ -60,6 +62,7 @@ export function InviteUserPopover({
   })
 
   const users = searchQuery.data ?? []
+  const avatars = useUserAvatars(users.map((u) => u.userId))
 
   function handleInputChange(value: string) {
     setInputValue(value)
@@ -123,13 +126,20 @@ export function InviteUserPopover({
                     isSelected && 'bg-accent text-accent-foreground',
                   )}
                 >
-                  <div className="flex min-w-0 flex-col">
-                    <span className="truncate font-medium">
-                      {user.name || user.username}
-                    </span>
-                    <span className="truncate text-xs text-muted-foreground">
-                      @{user.username}
-                    </span>
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <UserAvatar
+                      src={avatars[user.userId]}
+                      name={user.name || user.username}
+                      size="md"
+                    />
+                    <div className="flex min-w-0 flex-col">
+                      <span className="truncate font-medium">
+                        {user.name || user.username}
+                      </span>
+                      <span className="truncate text-xs text-muted-foreground">
+                        @{user.username}
+                      </span>
+                    </div>
                   </div>
                   {isSelected ? (
                     <CheckIcon className="size-4 shrink-0 text-primary" />

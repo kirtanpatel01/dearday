@@ -28,6 +28,8 @@ import { Field, FieldGroup, FieldLabel } from '#/components/ui/field'
 import { Separator } from '#/components/ui/separator'
 import { Spinner } from '#/components/ui/spinner'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '#/components/ui/tabs'
+import { UserAvatar } from '#/components/ui/user-avatar'
+import { useUserAvatars } from '#/hooks/use-avatar'
 import {
   getShareDashboard,
   respondToShareInvite,
@@ -108,6 +110,12 @@ export function CalendarSharingCard({ userId }: CalendarSharingCardProps) {
   const outgoing = sharesQuery.data?.outgoing ?? []
   const incoming = sharesQuery.data?.incoming ?? []
   const sharedWithMe = sharesQuery.data?.sharedWithMe ?? []
+
+  const avatars = useUserAvatars([
+    ...outgoing.map((i) => i.userId),
+    ...incoming.map((i) => i.userId),
+    ...sharedWithMe.map((i) => i.userId),
+  ])
 
   return (
     <Card>
@@ -192,7 +200,11 @@ export function CalendarSharingCard({ userId }: CalendarSharingCardProps) {
                       key={item.shareId}
                       className="flex items-center justify-between gap-2 rounded-lg border px-3 py-2"
                     >
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2.5">
+                        <UserAvatar
+                          src={avatars[item.userId]}
+                          name={item.username}
+                        />
                         <span className="text-sm font-medium">
                           @{item.username}
                         </span>
@@ -224,9 +236,15 @@ export function CalendarSharingCard({ userId }: CalendarSharingCardProps) {
                     key={item.shareId}
                     className="flex items-center justify-between gap-2 rounded-lg border px-3 py-2"
                   >
-                    <span className="text-sm font-medium">
-                      @{item.username}
-                    </span>
+                    <div className="flex items-center gap-2.5">
+                      <UserAvatar
+                        src={avatars[item.userId]}
+                        name={item.username}
+                      />
+                      <span className="text-sm font-medium">
+                        @{item.username}
+                      </span>
+                    </div>
                     <div className="flex gap-2">
                       <Button
                         size="sm"
@@ -262,7 +280,11 @@ export function CalendarSharingCard({ userId }: CalendarSharingCardProps) {
                     key={item.shareId}
                     className="flex items-center justify-between gap-2 rounded-lg border px-3 py-2"
                   >
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2.5">
+                      <UserAvatar
+                        src={avatars[item.userId]}
+                        name={item.username}
+                      />
                       <span className="text-sm font-medium">
                         @{item.username}
                       </span>

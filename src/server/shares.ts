@@ -108,6 +108,7 @@ export const getShareDashboard = createServerFn({ method: 'GET' })
       .select({
         shareId: calendarShares.id,
         status: calendarShares.status,
+        userId: userProfiles.userId,
         username: userProfiles.username,
       })
       .from(calendarShares)
@@ -121,6 +122,7 @@ export const getShareDashboard = createServerFn({ method: 'GET' })
       .select({
         shareId: calendarShares.id,
         status: calendarShares.status,
+        userId: userProfiles.userId,
         username: userProfiles.username,
       })
       .from(calendarShares)

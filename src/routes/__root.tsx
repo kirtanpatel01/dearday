@@ -59,7 +59,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <ThemeProvider defaultTheme="system" storageKey="theme">
           <TooltipProvider>
             {children}
-            <Toaster />
+            <Toaster richColors />
           </TooltipProvider>
         </ThemeProvider>
         <TanStackDevtools

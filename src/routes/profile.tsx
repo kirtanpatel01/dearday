@@ -8,6 +8,7 @@ import { AccountDetailsCard } from '#/components/profile/AccountDetailsCard'
 import { CalendarSharingCard } from '#/components/profile/CalendarSharingCard'
 import { ProfileSummaryCard } from '#/components/profile/ProfileSummaryCard'
 import { Spinner } from '#/components/ui/spinner'
+import { useMyAvatar } from '#/hooks/use-avatar'
 import { authClient } from '#/lib/auth'
 import { getUserProfile } from '#/server/auth'
 
@@ -26,6 +27,8 @@ function ProfilePage() {
     enabled: Boolean(userId),
     staleTime: 1000 * 60 * 5,
   })
+
+  const { avatarUrl, isUploadingAvatar, uploadAvatar } = useMyAvatar(userId)
 
   useEffect(() => {
     if (!isSessionPending && !session?.user) {
@@ -57,6 +60,9 @@ function ProfilePage() {
               displayName={session.user.name || 'User'}
               username={profileQuery.data?.username}
               email={session.user.email}
+              avatarUrl={avatarUrl}
+              isUploadingAvatar={isUploadingAvatar}
+              onUploadAvatar={uploadAvatar}
               onSignOut={handleSignOut}
             />
 

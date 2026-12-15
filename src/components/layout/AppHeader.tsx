@@ -8,6 +8,7 @@ import { ModeToggle } from '#/components/mode-toggle'
 import { Button } from '#/components/ui/button'
 import { Separator } from '#/components/ui/separator'
 import { Skeleton } from '#/components/ui/skeleton'
+import { useMyAvatar } from '#/hooks/use-avatar'
 import { authClient } from '#/lib/auth'
 import { getUserProfile } from '#/server/auth'
 
@@ -21,6 +22,8 @@ export function AppHeader() {
     enabled: Boolean(userId),
     staleTime: 1000 * 60 * 5,
   })
+
+  const { avatarUrl } = useMyAvatar(userId)
 
   const isLoadingUser =
     isSessionPending || (Boolean(userId) && profileQuery.isLoading)
@@ -53,10 +56,19 @@ export function AppHeader() {
                 </Link>
               </Button>
               <Button variant="outline" size="sm" asChild>
-                <Link to="/profile">
-                  {profileQuery.data?.username
-                    ? `@${profileQuery.data.username}`
-                    : session.user.name || 'Profile'}
+                <Link to="/profile" className="gap-1.5">
+                  {avatarUrl ? (
+                    <img
+                      src={avatarUrl}
+                      alt="Profile avatar"
+                      className="size-5 rounded-sm object-cover"
+                    />
+                  ) : null}
+                  <span>
+                    {profileQuery.data?.username
+                      ? `@${profileQuery.data.username}`
+                      : session.user.name || 'Profile'}
+                  </span>
                 </Link>
               </Button>
             </>
