@@ -89,11 +89,11 @@ export function InviteUserPopover({
             id="inviteUsername"
             type="text"
             autoComplete="off"
-            placeholder="Search by name or username..."
+            placeholder="Search username..."
             value={inputValue}
             onFocus={() => setOpen(true)}
             onChange={(e) => handleInputChange(e.target.value)}
-            className="pl-9"
+            className="h-9 pl-9"
           />
         </div>
       </PopoverAnchor>

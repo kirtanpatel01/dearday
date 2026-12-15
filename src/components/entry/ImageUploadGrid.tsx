@@ -104,6 +104,7 @@ export function ImageUploadGrid({
               type="button"
               variant="outline"
               disabled={isUploading}
+              className="min-h-11 sm:min-h-9"
               onClick={() => inputRef.current?.click()}
             >
               {isUploading ? (
@@ -138,7 +139,7 @@ export function ImageUploadGrid({
                       size="icon-xs"
                       onClick={() => onRemoveImage(index)}
                       aria-label={`Remove image ${index + 1}`}
-                      className="absolute top-1.5 right-1.5"
+                      className="absolute top-1.5 right-1.5 size-8 sm:size-6"
                     >
                       <XIcon />
                     </Button>
@@ -155,6 +156,7 @@ export function ImageUploadGrid({
               variant="outline"
               size="sm"
               disabled={isUploading}
+              className="min-h-11 sm:min-h-9"
               onClick={() => inputRef.current?.click()}
             >
               {isUploading ? (

@@ -136,3 +136,11 @@
     @apply font-sans;
   }
 }
+
+@media (max-width: 639px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}

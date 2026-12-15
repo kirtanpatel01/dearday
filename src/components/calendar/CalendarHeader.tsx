@@ -53,10 +53,10 @@ export function CalendarHeader({
           value={String(month)}
           onValueChange={(value) => onSelectMonth(Number(value))}
         >
-          <SelectTrigger aria-label="Select month">
+          <SelectTrigger aria-label="Select month" className="min-h-11 flex-1 sm:min-h-9 sm:flex-none">
             <SelectValue />
           </SelectTrigger>
-          <SelectContent>
+          <SelectContent position="popper" className="max-h-80">
             <SelectGroup>
               {MONTH_NAMES.map((name, index) => (
                 <SelectItem key={name} value={String(index)}>
@@ -71,10 +71,10 @@ export function CalendarHeader({
           value={String(year)}
           onValueChange={(value) => onSelectYear(Number(value))}
         >
-          <SelectTrigger aria-label="Select year">
+          <SelectTrigger aria-label="Select year" className="min-h-11 sm:min-h-9">
             <SelectValue />
           </SelectTrigger>
-          <SelectContent>
+          <SelectContent position="popper" className="max-h-80">
             <SelectGroup>
               {years.map((y) => (
                 <SelectItem key={y} value={String(y)}>
@@ -92,6 +92,7 @@ export function CalendarHeader({
                 variant="outline"
                 size="icon"
                 onClick={onPrevMonth}
+                className="min-h-11 min-w-11 sm:min-h-9 sm:min-w-9"
                 aria-label="Previous month"
               >
                 <ChevronLeftIcon />
@@ -103,7 +104,7 @@ export function CalendarHeader({
             </TooltipContent>
           </Tooltip>
 
-          <Button variant="outline" onClick={onToday}>
+          <Button variant="outline" onClick={onToday} className="min-h-11 sm:min-h-9">
             Today
           </Button>
 
@@ -113,6 +114,7 @@ export function CalendarHeader({
                 variant="outline"
                 size="icon"
                 onClick={onNextMonth}
+                className="min-h-11 min-w-11 sm:min-h-9 sm:min-w-9"
                 aria-label="Next month"
               >
                 <ChevronRightIcon />

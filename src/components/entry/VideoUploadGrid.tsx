@@ -105,6 +105,7 @@ export function VideoUploadGrid({
               variant="outline"
               size="sm"
               disabled={isUploading}
+              className="min-h-11 sm:min-h-9"
               onClick={() => inputRef.current?.click()}
             >
               {isUploading ? (
@@ -139,7 +140,7 @@ export function VideoUploadGrid({
                       variant="secondary"
                       aria-label={`Remove video ${index + 1}`}
                       onClick={() => onRemoveVideo(index)}
-                      className="absolute top-1.5 right-1.5 opacity-90 shadow-sm transition-opacity group-hover:opacity-100"
+                      className="absolute top-1.5 right-1.5 size-8 opacity-90 shadow-sm transition-opacity group-hover:opacity-100 sm:size-6"
                     >
                       <XIcon />
                     </Button>
@@ -156,6 +157,7 @@ export function VideoUploadGrid({
               variant="outline"
               size="sm"
               disabled={isUploading}
+              className="min-h-11 sm:min-h-9"
               onClick={() => inputRef.current?.click()}
             >
               {isUploading ? (

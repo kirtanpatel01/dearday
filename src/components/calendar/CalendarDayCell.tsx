@@ -75,14 +75,14 @@ export function CalendarDayCell({
       type="button"
       onClick={() => onSelectEntry(entry)}
       className={cn(
-        'group flex h-20 w-full flex-col justify-between gap-1.5 rounded-xl bg-primary/[0.06] p-1.5 text-left ring-1 ring-primary/25 transition-all hover:bg-primary/[0.11] hover:shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-28 sm:p-2.5 md:h-32',
+        'group flex h-20 w-full flex-col justify-between gap-1 overflow-hidden rounded-xl bg-primary/[0.06] p-1.5 text-left ring-1 ring-primary/25 transition-all hover:bg-primary/[0.11] hover:shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-28 sm:gap-1.5 sm:p-2.5 md:h-32',
         !cell.isCurrentMonth && 'bg-muted/30 opacity-75',
         cell.isToday && 'bg-primary/15 ring-1 ring-primary/60',
       )}
     >
       <div className="flex w-full items-center justify-between gap-1">
         {dayNumberBadge}
-        <div className="flex items-center gap-1">
+        <div className="hidden items-center gap-1 sm:flex">
           {imageCount > 0 && (
             <Badge variant="secondary">
               <ImageIcon className="size-3" />
@@ -98,8 +98,25 @@ export function CalendarDayCell({
         </div>
       </div>
 
-      <div className="flex w-full justify-center sm:hidden">
-        <span className="size-2 rounded-full bg-primary" />
+      <div className="flex w-full flex-col items-start gap-0.5 text-[10px] leading-none font-medium sm:hidden">
+        {imageCount === 0 && videoCount === 0 ? (
+          <span className="size-1.5 rounded-full bg-primary" />
+        ) : (
+          <>
+            {imageCount > 0 && (
+              <span className="inline-flex items-center gap-1 text-muted-foreground">
+                <ImageIcon className="size-2.5 shrink-0" />
+                <span>{imageCount}</span>
+              </span>
+            )}
+            {videoCount > 0 && (
+              <span className="inline-flex items-center gap-1 text-muted-foreground">
+                <VideoIcon className="size-2.5 shrink-0" />
+                <span>{videoCount}</span>
+              </span>
+            )}
+          </>
+        )}
       </div>
 
       <div className="hidden w-full flex-1 flex-col justify-end sm:flex">

@@ -23,10 +23,10 @@ export function UserAvatar({
 
   const sizeClass =
     size === 'xs'
-      ? 'size-5 rounded-sm text-[10px]'
+      ? 'size-5 rounded-full text-[10px]'
       : size === 'md'
-        ? 'size-8 rounded-lg text-xs'
-        : 'size-7 rounded-md text-[11px]'
+        ? 'size-8 rounded-full text-xs'
+        : 'size-7 rounded-full text-[11px]'
 
   if (src) {
     return (

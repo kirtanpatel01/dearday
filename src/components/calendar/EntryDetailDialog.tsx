@@ -75,8 +75,8 @@ export function EntryDetailDialog({
         onOpenAutoFocus={(e) => e.preventDefault()}
         className={
           hasMedia
-            ? 'w-[95vw] max-w-5xl p-0 sm:max-w-5xl'
-            : 'w-[95vw] max-w-2xl p-0 sm:max-w-2xl'
+            ? 'max-h-[82vh] w-[95vw] max-w-5xl overflow-y-auto p-0 sm:max-w-5xl'
+            : 'max-h-[82vh] w-[95vw] max-w-2xl overflow-y-auto p-0 sm:max-w-2xl'
         }
       >
         <div
@@ -129,6 +129,7 @@ export function EntryDetailDialog({
                 <Button
                   variant="outline"
                   size="sm"
+                  className="min-h-10 sm:min-h-8"
                   onClick={() => onEdit?.(entry)}
                 >
                   <PencilIcon data-icon="inline-start" />
@@ -141,7 +142,7 @@ export function EntryDetailDialog({
                       variant="ghost"
                       size="sm"
                       disabled={isDeleting}
-                      className="text-destructive hover:bg-destructive/10 hover:text-destructive"
+                      className="min-h-10 text-destructive hover:bg-destructive/10 hover:text-destructive sm:min-h-8"
                     >
                       {isDeleting ? (
                         <Spinner data-icon="inline-start" />
@@ -201,7 +202,7 @@ export function EntryDetailDialog({
                                 (prev - 1 + images.length) % images.length,
                             )
                           }
-                          className="absolute top-1/2 left-2 -translate-y-1/2 rounded-full opacity-90 shadow-sm"
+                          className="absolute top-1/2 left-2 size-10 -translate-y-1/2 rounded-full opacity-90 shadow-sm sm:size-8"
                         >
                           <ChevronLeftIcon />
                         </Button>
@@ -213,7 +214,7 @@ export function EntryDetailDialog({
                           onClick={() =>
                             setImageIndex((prev) => (prev + 1) % images.length)
                           }
-                          className="absolute top-1/2 right-2 -translate-y-1/2 rounded-full opacity-90 shadow-sm"
+                          className="absolute top-1/2 right-2 size-10 -translate-y-1/2 rounded-full opacity-90 shadow-sm sm:size-8"
                         >
                           <ChevronRightIcon />
                         </Button>
@@ -253,7 +254,7 @@ export function EntryDetailDialog({
                                 (prev - 1 + videos.length) % videos.length,
                             )
                           }
-                          className="absolute top-1/2 left-2 -translate-y-1/2 rounded-full opacity-90 shadow-sm"
+                          className="absolute top-1/2 left-2 size-10 -translate-y-1/2 rounded-full opacity-90 shadow-sm sm:size-8"
                         >
                           <ChevronLeftIcon />
                         </Button>
@@ -265,7 +266,7 @@ export function EntryDetailDialog({
                           onClick={() =>
                             setVideoIndex((prev) => (prev + 1) % videos.length)
                           }
-                          className="absolute top-1/2 right-2 -translate-y-1/2 rounded-full opacity-90 shadow-sm"
+                          className="absolute top-1/2 right-2 size-10 -translate-y-1/2 rounded-full opacity-90 shadow-sm sm:size-8"
                         >
                           <ChevronRightIcon />
                         </Button>

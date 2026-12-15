@@ -1,10 +1,8 @@
-import { Link } from '@tanstack/react-router'
-import { CalendarIcon, CameraIcon, LogOutIcon } from 'lucide-react'
+import { CameraIcon, LogOutIcon, PencilIcon } from 'lucide-react'
 import { useRef } from 'react'
 
 import { Badge } from '#/components/ui/badge'
 import { Button } from '#/components/ui/button'
-import { Card, CardContent } from '#/components/ui/card'
 import { Spinner } from '#/components/ui/spinner'
 
 interface ProfileSummaryCardProps {
@@ -13,6 +11,8 @@ interface ProfileSummaryCardProps {
   email: string
   avatarUrl?: string | null
   isUploadingAvatar?: boolean
+  isEditing?: boolean
+  onToggleEdit?: () => void
   onUploadAvatar?: (file: File) => void
   onSignOut: () => void
 }
@@ -23,6 +23,8 @@ export function ProfileSummaryCard({
   email,
   avatarUrl,
   isUploadingAvatar = false,
+  isEditing = false,
+  onToggleEdit,
   onUploadAvatar,
   onSignOut,
 }: ProfileSummaryCardProps) {
@@ -44,80 +46,88 @@ export function ProfileSummaryCard({
   }
 
   return (
-    <Card>
-      <CardContent className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        <div className="flex items-center gap-4">
-          <div className="relative shrink-0">
-            {avatarUrl ? (
-              <img
-                src={avatarUrl}
-                alt={`${displayName} avatar`}
-                className="size-16 rounded-xl object-cover"
-              />
-            ) : (
-              <div className="flex size-16 items-center justify-center rounded-xl bg-primary/10 text-lg font-semibold text-primary">
-                {initials}
-              </div>
-            )}
-          </div>
-
-          <div className="flex flex-col gap-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-xl font-semibold tracking-tight">
-                {displayName}
-              </h1>
-              {username ? (
-                <Badge variant="secondary">@{username}</Badge>
-              ) : null}
+    <div className="flex items-start justify-between gap-3">
+      <div className="flex items-center gap-3.5 min-w-0">
+        <div className="relative shrink-0">
+          {onUploadAvatar ? (
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              onChange={handleFileChange}
+              className="hidden"
+            />
+          ) : null}
+          {avatarUrl ? (
+            <img
+              src={avatarUrl}
+              alt={`${displayName} avatar`}
+              className="size-16 rounded-full object-cover sm:size-18"
+            />
+          ) : (
+            <div className="flex size-16 items-center justify-center rounded-full bg-primary/10 text-lg font-semibold text-primary sm:size-18">
+              {initials}
             </div>
-            <p className="text-sm text-muted-foreground">{email}</p>
+          )}
+          {onUploadAvatar ? (
+            <button
+              type="button"
+              disabled={isUploadingAvatar}
+              aria-label={avatarUrl ? 'Change photo' : 'Upload photo'}
+              onClick={() => fileInputRef.current?.click()}
+              className="absolute -right-0.5 -bottom-0.5 flex size-6 items-center justify-center rounded-full bg-background text-muted-foreground shadow-sm transition-colors hover:text-foreground disabled:opacity-50"
+            >
+              {isUploadingAvatar ? (
+                <Spinner className="size-3" />
+              ) : (
+                <CameraIcon className="size-3" />
+              )}
+            </button>
+          ) : null}
+        </div>
 
-            {onUploadAvatar ? (
-              <div className="pt-0.5">
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept="image/jpeg,image/png,image/webp"
-                  onChange={handleFileChange}
-                  className="hidden"
-                />
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="sm"
-                  disabled={isUploadingAvatar}
-                  onClick={() => fileInputRef.current?.click()}
-                  className="h-7 px-2 text-xs text-muted-foreground hover:text-foreground"
-                >
-                  {isUploadingAvatar ? (
-                    <Spinner data-icon="inline-start" />
-                  ) : (
-                    <CameraIcon data-icon="inline-start" />
-                  )}
-                  {isUploadingAvatar
-                    ? 'Processing square avatar...'
-                    : avatarUrl
-                      ? 'Change photo'
-                      : 'Upload photo'}
-                </Button>
-              </div>
+        <div className="flex min-w-0 flex-col gap-0.5">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <h1 className="truncate text-base font-semibold tracking-tight sm:text-lg">
+              {displayName}
+            </h1>
+            {username ? (
+              <Badge variant="secondary" className="px-2 py-0 text-xs">
+                @{username}
+              </Badge>
             ) : null}
           </div>
+          <p className="truncate text-xs text-muted-foreground sm:text-sm">
+            {email}
+          </p>
         </div>
+      </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <Button variant="outline" asChild>
-            <Link to="/calendar">
-              <CalendarIcon data-icon="inline-start" />
-              My Calendar
-            </Link>
+      <div className="flex shrink-0 items-center gap-1">
+        {onToggleEdit ? (
+          <Button
+            type="button"
+            variant={isEditing ? 'secondary' : 'ghost'}
+            size="icon"
+            aria-label="Edit profile"
+            aria-expanded={isEditing}
+            className="lg:hidden"
+            onClick={onToggleEdit}
+          >
+            <PencilIcon className="size-4" />
           </Button>
-          <Button variant="outline" onClick={onSignOut}>
-            <LogOutIcon data-icon="inline-start" />
-            Sign out
-          </Button>
-        </div>
-      </CardContent>
-    </Card>
+        ) : null}
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          aria-label="Sign out"
+          className="text-muted-foreground hover:text-foreground"
+          onClick={onSignOut}
+        >
+          <LogOutIcon className="size-4" />
+        </Button>
+      </div>
+    </div>
   )
 }

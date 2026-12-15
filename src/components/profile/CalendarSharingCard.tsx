@@ -1,12 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
-import {
-  CheckIcon,
-  SendIcon,
-  UserCheckIcon,
-  UsersIcon,
-  XIcon,
-} from 'lucide-react'
+import { CheckIcon, XIcon } from 'lucide-react'
 import { useState } from 'react'
 import { toast } from 'sonner'
 
@@ -17,15 +11,6 @@ import {
 import { Alert, AlertDescription } from '#/components/ui/alert'
 import { Badge } from '#/components/ui/badge'
 import { Button } from '#/components/ui/button'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '#/components/ui/card'
-import { Field, FieldGroup, FieldLabel } from '#/components/ui/field'
-import { Separator } from '#/components/ui/separator'
 import { Spinner } from '#/components/ui/spinner'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '#/components/ui/tabs'
 import { UserAvatar } from '#/components/ui/user-avatar'
@@ -118,193 +103,196 @@ export function CalendarSharingCard({ userId }: CalendarSharingCardProps) {
   ])
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Calendar Sharing</CardTitle>
-        <CardDescription>
-          Share your memories in read-only mode or view calendars shared with
-          you
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <Tabs defaultValue="invite">
-          <TabsList className="w-full">
-            <TabsTrigger value="invite" className="flex-1 gap-1.5">
-              <SendIcon className="size-3.5" />
-              <span>Invite &amp; Access</span>
-            </TabsTrigger>
-            <TabsTrigger value="incoming" className="flex-1 gap-1.5">
-              <UserCheckIcon className="size-3.5" />
-              <span>Requests</span>
-              {incoming.length > 0 ? (
-                <Badge variant="secondary" className="ml-1 px-1.5">
-                  {incoming.length}
-                </Badge>
-              ) : null}
-            </TabsTrigger>
-            <TabsTrigger value="shared" className="flex-1 gap-1.5">
-              <UsersIcon className="size-3.5" />
-              <span>Shared</span>
-              {sharedWithMe.length > 0 ? (
-                <Badge variant="secondary" className="ml-1 px-1.5">
-                  {sharedWithMe.length}
-                </Badge>
-              ) : null}
-            </TabsTrigger>
-          </TabsList>
+    <section className="flex flex-col gap-3">
+      <div className="flex items-baseline justify-between gap-2">
+        <h2 className="text-sm font-semibold tracking-tight">
+          Calendar Sharing
+        </h2>
+        <span className="text-xs text-muted-foreground">Read-only access</span>
+      </div>
 
-          <TabsContent value="invite" className="mt-4 space-y-5">
-            <form onSubmit={handleSendInvite}>
-              <FieldGroup>
-                <Field>
-                  <FieldLabel htmlFor="inviteUsername">Invite user</FieldLabel>
-                  <div className="flex gap-2">
-                    <InviteUserPopover
-                      currentUserId={userId}
-                      selectedUser={selectedInviteUser}
-                      onSelectUser={(user) => {
-                        setSelectedInviteUser(user)
-                        if (inviteError) setInviteError(null)
-                      }}
-                    />
-                    <Button
-                      type="submit"
-                      disabled={!selectedInviteUser || inviting}
-                    >
-                      {inviting ? <Spinner /> : null}
-                      Send Invite
-                    </Button>
-                  </div>
-                </Field>
+      <Tabs defaultValue="invite">
+        <TabsList className="w-full">
+          <TabsTrigger value="invite">
+            Invite
+          </TabsTrigger>
+          <TabsTrigger value="incoming">
+            Requests
+            {incoming.length > 0 ? (
+              <Badge variant="secondary" className="ml-1 px-1.5 text-[10px]">
+                {incoming.length}
+              </Badge>
+            ) : null}
+          </TabsTrigger>
+          <TabsTrigger value="shared">
+            Shared
+            {sharedWithMe.length > 0 ? (
+              <Badge variant="secondary" className="ml-1 px-1.5 text-[10px]">
+                {sharedWithMe.length}
+              </Badge>
+            ) : null}
+          </TabsTrigger>
+        </TabsList>
 
-                {inviteError ? (
-                  <Alert variant="destructive">
-                    <AlertDescription>{inviteError}</AlertDescription>
-                  </Alert>
-                ) : null}
-              </FieldGroup>
-            </form>
-
-            <Separator />
-
-            <div className="space-y-3">
-              <p className="text-sm font-medium">People you invited</p>
-              {outgoing.length === 0 ? (
-                <p className="rounded-lg bg-muted/35 p-4 text-center text-sm text-muted-foreground">
-                  You haven&apos;t shared your calendar with anyone yet.
-                </p>
-              ) : (
-                <div className="space-y-2">
-                  {outgoing.map((item) => (
-                    <div
-                      key={item.shareId}
-                      className="flex items-center justify-between gap-2 rounded-lg bg-muted/35 px-3 py-2"
-                    >
-                      <div className="flex items-center gap-2.5">
-                        <UserAvatar
-                          src={avatars[item.userId]}
-                          name={item.username}
-                        />
-                        <span className="text-sm font-medium">
-                          @{item.username}
-                        </span>
-                        <Badge variant="secondary">{item.status}</Badge>
-                      </div>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => handleRevoke(item.shareId)}
-                      >
-                        Revoke
-                      </Button>
-                    </div>
-                  ))}
-                </div>
-              )}
+        <TabsContent value="invite" className="mt-3 flex flex-col gap-3">
+          <form onSubmit={handleSendInvite} className="flex flex-col gap-2">
+            <div className="flex items-center gap-2">
+              <InviteUserPopover
+                currentUserId={userId}
+                selectedUser={selectedInviteUser}
+                onSelectUser={(user) => {
+                  setSelectedInviteUser(user)
+                  if (inviteError) setInviteError(null)
+                }}
+              />
+              <Button
+                type="submit"
+                size="sm"
+                disabled={!selectedInviteUser || inviting}
+                className="h-9 shrink-0"
+              >
+                {inviting ? <Spinner data-icon="inline-start" /> : null}
+                Send Invite
+              </Button>
             </div>
-          </TabsContent>
 
-          <TabsContent value="incoming" className="mt-4">
-            {incoming.length === 0 ? (
-              <p className="rounded-lg bg-muted/35 p-6 text-center text-sm text-muted-foreground">
-                No pending calendar sharing requests.
-              </p>
-            ) : (
-              <div className="space-y-2">
-                {incoming.map((item) => (
-                  <div
-                    key={item.shareId}
-                    className="flex items-center justify-between gap-2 rounded-lg border px-3 py-2"
-                  >
-                    <div className="flex items-center gap-2.5">
-                      <UserAvatar
-                        src={avatars[item.userId]}
-                        name={item.username}
-                      />
-                      <span className="text-sm font-medium">
-                        @{item.username}
-                      </span>
-                    </div>
-                    <div className="flex gap-2">
-                      <Button
-                        size="sm"
-                        onClick={() => handleRespond(item.shareId, 'accepted')}
-                      >
-                        <CheckIcon data-icon="inline-start" />
-                        Accept
-                      </Button>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => handleRespond(item.shareId, 'rejected')}
-                      >
-                        <XIcon data-icon="inline-start" />
-                        Reject
-                      </Button>
-                    </div>
+            {inviteError ? (
+              <Alert variant="destructive" className="py-2">
+                <AlertDescription className="text-xs">
+                  {inviteError}
+                </AlertDescription>
+              </Alert>
+            ) : null}
+          </form>
+
+          {outgoing.length === 0 ? (
+            <p className="py-4 text-center text-xs text-muted-foreground">
+              You haven&apos;t shared your calendar with anyone yet.
+            </p>
+          ) : (
+            <div className="divide-y">
+              {outgoing.map((item) => (
+                <div
+                  key={item.shareId}
+                  className="flex items-center justify-between gap-2 py-2"
+                >
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <UserAvatar
+                      src={avatars[item.userId]}
+                      name={item.username}
+                      size="sm"
+                    />
+                    <span className="truncate text-sm font-medium">
+                      @{item.username}
+                    </span>
+                    <Badge variant="secondary" className="text-[11px]">
+                      {item.status}
+                    </Badge>
                   </div>
-                ))}
-              </div>
-            )}
-          </TabsContent>
-
-          <TabsContent value="shared" className="mt-4">
-            {sharedWithMe.length === 0 ? (
-              <p className="rounded-lg bg-muted/35 p-6 text-center text-sm text-muted-foreground">
-                No one has shared their calendar with you yet.
-              </p>
-            ) : (
-              <div className="space-y-2">
-                {sharedWithMe.map((item) => (
-                  <div
-                    key={item.shareId}
-                    className="flex items-center justify-between gap-2 rounded-lg border px-3 py-2"
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="h-8 shrink-0 px-2.5 text-xs text-muted-foreground hover:text-destructive"
+                    onClick={() => handleRevoke(item.shareId)}
                   >
-                    <div className="flex items-center gap-2.5">
-                      <UserAvatar
-                        src={avatars[item.userId]}
-                        name={item.username}
-                      />
-                      <span className="text-sm font-medium">
-                        @{item.username}
-                      </span>
-                      <Badge variant="outline">Read-only</Badge>
-                    </div>
-                    <Button variant="outline" size="sm" asChild>
-                      <Link
-                        to="/calendar/$username"
-                        params={{ username: item.username }}
-                      >
-                        View Calendar
-                      </Link>
+                    Revoke
+                  </Button>
+                </div>
+              ))}
+            </div>
+          )}
+        </TabsContent>
+
+        <TabsContent value="incoming" className="mt-3">
+          {incoming.length === 0 ? (
+            <p className="py-6 text-center text-xs text-muted-foreground">
+              No pending calendar sharing requests.
+            </p>
+          ) : (
+            <div className="divide-y">
+              {incoming.map((item) => (
+                <div
+                  key={item.shareId}
+                  className="flex items-center justify-between gap-2 py-2"
+                >
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <UserAvatar
+                      src={avatars[item.userId]}
+                      name={item.username}
+                      size="sm"
+                    />
+                    <span className="truncate text-sm font-medium">
+                      @{item.username}
+                    </span>
+                  </div>
+                  <div className="flex shrink-0 gap-1.5">
+                    <Button
+                      size="sm"
+                      className="h-8 px-2.5 text-xs"
+                      onClick={() => handleRespond(item.shareId, 'accepted')}
+                    >
+                      <CheckIcon data-icon="inline-start" />
+                      Accept
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="h-8 px-2 text-xs text-muted-foreground"
+                      onClick={() => handleRespond(item.shareId, 'rejected')}
+                    >
+                      <XIcon className="size-3.5" />
                     </Button>
                   </div>
-                ))}
-              </div>
-            )}
-          </TabsContent>
-        </Tabs>
-      </CardContent>
-    </Card>
+                </div>
+              ))}
+            </div>
+          )}
+        </TabsContent>
+
+        <TabsContent value="shared" className="mt-3">
+          {sharedWithMe.length === 0 ? (
+            <p className="py-6 text-center text-xs text-muted-foreground">
+              No one has shared their calendar with you yet.
+            </p>
+          ) : (
+            <div className="divide-y">
+              {sharedWithMe.map((item) => (
+                <div
+                  key={item.shareId}
+                  className="flex items-center justify-between gap-2 py-2"
+                >
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <UserAvatar
+                      src={avatars[item.userId]}
+                      name={item.username}
+                      size="sm"
+                    />
+                    <span className="truncate text-sm font-medium">
+                      @{item.username}
+                    </span>
+                    <Badge variant="outline" className="text-[11px]">
+                      Read-only
+                    </Badge>
+                  </div>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    className="h-8 shrink-0 px-2.5 text-xs"
+                    asChild
+                  >
+                    <Link
+                      to="/calendar/$username"
+                      params={{ username: item.username }}
+                    >
+                      View
+                    </Link>
+                  </Button>
+                </div>
+              ))}
+            </div>
+          )}
+        </TabsContent>
+      </Tabs>
+    </section>
   )
 }

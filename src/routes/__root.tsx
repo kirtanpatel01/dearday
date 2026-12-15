@@ -8,6 +8,7 @@ import { TanStackDevtools } from '@tanstack/react-devtools'
 
 import { Toaster } from '#/components/ui/sonner'
 import { TooltipProvider } from '#/components/ui/tooltip'
+import { MobileBottomNav } from '#/components/layout/MobileBottomNav'
 import { ThemeProvider } from '#/components/theme-provider'
 import TanStackQueryDevtools from '../integrations/tanstack-query/devtools'
 import { Agentation } from 'agentation'
@@ -58,7 +59,8 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <body className="min-h-screen bg-background text-foreground antialiased">
         <ThemeProvider defaultTheme="system" storageKey="theme">
           <TooltipProvider>
-            {children}
+            <div className="pb-20 md:pb-0">{children}</div>
+            <MobileBottomNav />
             <Toaster richColors />
           </TooltipProvider>
         </ThemeProvider>

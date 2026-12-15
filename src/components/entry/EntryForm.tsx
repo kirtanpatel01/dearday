@@ -92,15 +92,15 @@ export function EntryForm({
                   setContent(e.target.value)
                   if (error) setError(null)
                 }}
-                className="h-80 resize-none"
+                className="h-44 resize-none sm:h-80"
               />
               {error && <FieldError>{error}</FieldError>}
             </Field>
 
             <Tabs defaultValue="images">
-              <TabsList>
-                <TabsTrigger value="images">Images</TabsTrigger>
-                <TabsTrigger value="videos">Videos</TabsTrigger>
+              <TabsList className="w-full sm:w-fit">
+                <TabsTrigger value="images" className="flex-1 sm:flex-none">Images</TabsTrigger>
+                <TabsTrigger value="videos" className="flex-1 sm:flex-none">Videos</TabsTrigger>
               </TabsList>
               <TabsContent value="images" forceMount className="data-[state=inactive]:hidden">
                 <ImageUploadGrid
@@ -132,10 +132,10 @@ export function EntryForm({
 
         <CardFooter>
           <div className="flex w-full justify-end gap-2">
-            <Button type="button" variant="outline" onClick={onCancel}>
+            <Button type="button" variant="outline" onClick={onCancel} className="min-h-11 flex-1 sm:min-h-9 sm:flex-none">
               Cancel
             </Button>
-            <Button type="submit" disabled={isSaving}>
+            <Button type="submit" disabled={isSaving} className="min-h-11 flex-1 sm:min-h-9 sm:flex-none">
               {isSaving ? (
                 <Spinner data-icon="inline-start" />
               ) : (

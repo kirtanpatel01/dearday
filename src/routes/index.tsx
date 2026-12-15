@@ -69,25 +69,25 @@ function LandingPage() {
                 <Skeleton className="h-10 w-52 rounded-md" />
               ) : session?.user ? (
                 <>
-                  <Button size="lg" asChild>
+                  <Button size="lg" className="min-h-11 w-full sm:w-auto" asChild>
                     <Link to="/calendar">
                       Open My Calendar
                       <ArrowRightIcon data-icon="inline-end" />
                     </Link>
                   </Button>
-                  <Button size="lg" variant="outline" asChild>
+                  <Button size="lg" variant="outline" className="min-h-11 w-full sm:w-auto" asChild>
                     <Link to="/new">Write Today&apos;s Entry</Link>
                   </Button>
                 </>
               ) : (
                 <>
-                  <Button size="lg" asChild>
+                  <Button size="lg" className="min-h-11 w-full sm:w-auto" asChild>
                     <Link to="/sign-up">
                       Get Started Free
                       <ArrowRightIcon data-icon="inline-end" />
                     </Link>
                   </Button>
-                  <Button size="lg" variant="outline" asChild>
+                  <Button size="lg" variant="outline" className="min-h-11 w-full sm:w-auto" asChild>
                     <Link to="/login">Login</Link>
                   </Button>
                 </>

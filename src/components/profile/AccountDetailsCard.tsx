@@ -4,14 +4,7 @@ import { toast } from 'sonner'
 
 import { Alert, AlertDescription } from '#/components/ui/alert'
 import { Button } from '#/components/ui/button'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '#/components/ui/card'
-import { Field, FieldGroup, FieldLabel } from '#/components/ui/field'
+import { Field, FieldLabel } from '#/components/ui/field'
 import { Input } from '#/components/ui/input'
 import { Spinner } from '#/components/ui/spinner'
 import { authClient } from '#/lib/auth'
@@ -90,57 +83,71 @@ export function AccountDetailsCard({
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Account Details</CardTitle>
-        <CardDescription>
-          Update your display name and public username
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <form onSubmit={handleSubmit}>
-          <FieldGroup>
-            <Field>
-              <FieldLabel htmlFor="email">Email</FieldLabel>
-              <Input id="email" type="email" value={email} disabled />
-            </Field>
+    <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
+        <Field className="gap-1 sm:col-span-2 lg:col-span-1">
+          <FieldLabel htmlFor="email" className="text-xs text-muted-foreground">
+            Email
+          </FieldLabel>
+          <Input
+            id="email"
+            type="email"
+            value={email}
+            disabled
+            className="h-9"
+          />
+        </Field>
 
-            <Field>
-              <FieldLabel htmlFor="name">Name</FieldLabel>
-              <Input
-                id="name"
-                type="text"
-                required
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-              />
-            </Field>
+        <Field className="gap-1">
+          <FieldLabel htmlFor="name" className="text-xs text-muted-foreground">
+            Name
+          </FieldLabel>
+          <Input
+            id="name"
+            type="text"
+            required
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            className="h-9"
+          />
+        </Field>
 
-            <Field>
-              <FieldLabel htmlFor="username">Username</FieldLabel>
-              <Input
-                id="username"
-                type="text"
-                required
-                minLength={3}
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-              />
-            </Field>
+        <Field className="gap-1">
+          <FieldLabel
+            htmlFor="username"
+            className="text-xs text-muted-foreground"
+          >
+            Username
+          </FieldLabel>
+          <Input
+            id="username"
+            type="text"
+            required
+            minLength={3}
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            className="h-9"
+          />
+        </Field>
+      </div>
 
-            {error ? (
-              <Alert variant="destructive">
-                <AlertDescription>{error}</AlertDescription>
-              </Alert>
-            ) : null}
+      {error ? (
+        <Alert variant="destructive" className="py-2">
+          <AlertDescription className="text-xs">{error}</AlertDescription>
+        </Alert>
+      ) : null}
 
-            <Button type="submit" disabled={submitting}>
-              {submitting ? <Spinner /> : null}
-              {submitting ? 'Saving...' : 'Save changes'}
-            </Button>
-          </FieldGroup>
-        </form>
-      </CardContent>
-    </Card>
+      <div className="flex justify-end">
+        <Button
+          type="submit"
+          size="sm"
+          disabled={submitting}
+          className="h-9 w-full sm:w-auto"
+        >
+          {submitting ? <Spinner data-icon="inline-start" /> : null}
+          {submitting ? 'Saving...' : 'Save changes'}
+        </Button>
+      </div>
+    </form>
   )
 }
