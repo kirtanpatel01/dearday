@@ -3,6 +3,7 @@ import { Eye, EyeOff } from 'lucide-react'
 import { useState } from 'react'
 
 import { AppHeader } from '#/components/layout/AppHeader'
+import { Container } from '#/components/layout/Container'
 import { Alert, AlertDescription } from '#/components/ui/alert'
 import { Button } from '#/components/ui/button'
 import {
@@ -102,8 +103,9 @@ function SignUpPage() {
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <AppHeader />
-      <main className="flex flex-1 items-center justify-center p-4">
-        <div className="w-full max-w-md">
+      <main className="flex flex-1 items-center justify-center py-8">
+        <Container className="flex justify-center">
+          <div className="w-full max-w-md">
         <Card>
           <CardHeader>
             <CardTitle>Create an account</CardTitle>
@@ -117,6 +119,7 @@ function SignUpPage() {
                   <Input
                     id="name"
                     type="text"
+                    placeholder="Enter your name"
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
@@ -128,6 +131,7 @@ function SignUpPage() {
                   <Input
                     id="username"
                     type="text"
+                    placeholder="Choose a username"
                     required
                     minLength={3}
                     value={username}
@@ -140,6 +144,7 @@ function SignUpPage() {
                   <Input
                     id="email"
                     type="email"
+                    placeholder="you@example.com"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -152,6 +157,7 @@ function SignUpPage() {
                     <InputGroupInput
                       id="password"
                       type={showPassword ? 'text' : 'password'}
+                      placeholder="At least 8 characters"
                       required
                       minLength={8}
                       value={password}
@@ -180,6 +186,7 @@ function SignUpPage() {
                     <InputGroupInput
                       id="confirmPassword"
                       type={showConfirmPassword ? 'text' : 'password'}
+                      placeholder="Re-enter your password"
                       required
                       minLength={8}
                       value={confirmPassword}
@@ -224,7 +231,8 @@ function SignUpPage() {
             </p>
           </CardFooter>
         </Card>
-        </div>
+          </div>
+        </Container>
       </main>
     </div>
   )

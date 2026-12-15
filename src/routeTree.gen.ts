@@ -16,6 +16,8 @@ import { Route as NewRouteImport } from './routes/new'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as SignUpRouteImport } from './routes/sign-up'
 import { Route as ApiMediaRouteImport } from './routes/api/media'
+import { Route as CalendarIndexRouteImport } from './routes/calendar.index'
+import { Route as CalendarUsernameRouteImport } from './routes/calendar.$username'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,34 +54,49 @@ const ApiMediaRoute = ApiMediaRouteImport.update({
   path: '/api/media',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CalendarIndexRoute = CalendarIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => CalendarRoute,
+} as any)
+const CalendarUsernameRoute = CalendarUsernameRouteImport.update({
+  id: '/$username',
+  path: '/$username',
+  getParentRoute: () => CalendarRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/calendar': typeof CalendarRoute
+  '/calendar': typeof CalendarRouteWithChildren
   '/login': typeof LoginRoute
   '/new': typeof NewRoute
   '/profile': typeof ProfileRoute
   '/sign-up': typeof SignUpRoute
   '/api/media': typeof ApiMediaRoute
+  '/calendar/$username': typeof CalendarUsernameRoute
+  '/calendar/': typeof CalendarIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/calendar': typeof CalendarRoute
   '/login': typeof LoginRoute
   '/new': typeof NewRoute
   '/profile': typeof ProfileRoute
   '/sign-up': typeof SignUpRoute
   '/api/media': typeof ApiMediaRoute
+  '/calendar/$username': typeof CalendarUsernameRoute
+  '/calendar': typeof CalendarIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/calendar': typeof CalendarRoute
+  '/calendar': typeof CalendarRouteWithChildren
   '/login': typeof LoginRoute
   '/new': typeof NewRoute
   '/profile': typeof ProfileRoute
   '/sign-up': typeof SignUpRoute
   '/api/media': typeof ApiMediaRoute
+  '/calendar/$username': typeof CalendarUsernameRoute
+  '/calendar/': typeof CalendarIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -91,15 +108,18 @@ export interface FileRouteTypes {
     | '/profile'
     | '/sign-up'
     | '/api/media'
+    | '/calendar/$username'
+    | '/calendar/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/calendar'
     | '/login'
     | '/new'
     | '/profile'
     | '/sign-up'
     | '/api/media'
+    | '/calendar/$username'
+    | '/calendar'
   id:
     | '__root__'
     | '/'
@@ -109,11 +129,13 @@ export interface FileRouteTypes {
     | '/profile'
     | '/sign-up'
     | '/api/media'
+    | '/calendar/$username'
+    | '/calendar/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  CalendarRoute: typeof CalendarRoute
+  CalendarRoute: typeof CalendarRouteWithChildren
   LoginRoute: typeof LoginRoute
   NewRoute: typeof NewRoute
   ProfileRoute: typeof ProfileRoute
@@ -172,12 +194,40 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiMediaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/calendar/': {
+      id: '/calendar/'
+      path: '/'
+      fullPath: '/calendar/'
+      preLoaderRoute: typeof CalendarIndexRouteImport
+      parentRoute: typeof CalendarRoute
+    }
+    '/calendar/$username': {
+      id: '/calendar/$username'
+      path: '/$username'
+      fullPath: '/calendar/$username'
+      preLoaderRoute: typeof CalendarUsernameRouteImport
+      parentRoute: typeof CalendarRoute
+    }
   }
 }
 
+interface CalendarRouteChildren {
+  CalendarUsernameRoute: typeof CalendarUsernameRoute
+  CalendarIndexRoute: typeof CalendarIndexRoute
+}
+
+const CalendarRouteChildren: CalendarRouteChildren = {
+  CalendarUsernameRoute: CalendarUsernameRoute,
+  CalendarIndexRoute: CalendarIndexRoute,
+}
+
+const CalendarRouteWithChildren = CalendarRoute._addFileChildren(
+  CalendarRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  CalendarRoute: CalendarRoute,
+  CalendarRoute: CalendarRouteWithChildren,
   LoginRoute: LoginRoute,
   NewRoute: NewRoute,
   ProfileRoute: ProfileRoute,

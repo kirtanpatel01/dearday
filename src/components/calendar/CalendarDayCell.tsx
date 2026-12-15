@@ -30,11 +30,11 @@ export function CalendarDayCell({
   const dayNumberBadge = (
     <span
       className={cn(
-        'inline-flex size-6 items-center justify-center rounded-full text-xs font-medium',
+        'inline-flex h-5 min-w-5 items-center justify-center rounded-full text-[11px] font-medium sm:h-6 sm:min-w-6 sm:text-xs',
         cell.isToday && 'bg-primary text-primary-foreground font-semibold',
         !cell.isToday && cell.isCurrentMonth && 'text-foreground',
         !cell.isToday && !cell.isCurrentMonth && 'text-muted-foreground',
-        cell.dayNumber === 1 && !cell.isToday && 'w-auto px-1.5',
+        cell.dayNumber === 1 && !cell.isToday && 'w-auto px-1 sm:px-1.5',
       )}
     >
       {dayLabel}
@@ -48,7 +48,7 @@ export function CalendarDayCell({
         variant="ghost"
         onClick={() => onSelectEmptyDate(cell.isoDate)}
         className={cn(
-          'group flex h-20 w-full flex-col items-start justify-between rounded-xl border border-border/60 bg-card/50 p-2 font-normal transition-all hover:border-primary/40 hover:bg-accent/40 hover:shadow-xs sm:h-28 sm:p-2.5 md:h-32',
+          'group flex h-20 w-full flex-col items-start justify-between rounded-xl border border-border/60 bg-card/50 p-1.5 font-normal transition-all hover:border-primary/40 hover:bg-accent/40 hover:shadow-xs sm:h-28 sm:p-2.5 md:h-32',
           !cell.isCurrentMonth && 'border-transparent bg-muted/25 opacity-60',
           cell.isToday && 'border-primary/50 bg-primary/5 ring-1 ring-primary/20',
         )}
@@ -71,7 +71,7 @@ export function CalendarDayCell({
       type="button"
       onClick={() => onSelectEntry(entry)}
       className={cn(
-        'group flex h-20 w-full flex-col justify-between gap-1.5 rounded-xl border border-border bg-card p-2 text-left shadow-xs transition-all hover:border-primary/50 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-28 sm:p-2.5 md:h-32',
+        'group flex h-20 w-full flex-col justify-between gap-1.5 rounded-xl border border-border bg-card p-1.5 text-left shadow-xs transition-all hover:border-primary/50 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-28 sm:p-2.5 md:h-32',
         !cell.isCurrentMonth && 'bg-muted/30 opacity-75',
         cell.isToday && 'border-primary/60 bg-primary/5 ring-1 ring-primary/20',
       )}

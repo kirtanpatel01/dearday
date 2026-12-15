@@ -3,6 +3,7 @@ import { Eye, EyeOff } from 'lucide-react'
 import { useState } from 'react'
 
 import { AppHeader } from '#/components/layout/AppHeader'
+import { Container } from '#/components/layout/Container'
 import { Alert, AlertDescription } from '#/components/ui/alert'
 import { Button } from '#/components/ui/button'
 import {
@@ -73,8 +74,9 @@ function LoginPage() {
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <AppHeader />
-      <main className="flex flex-1 items-center justify-center p-4">
-        <div className="w-full max-w-md">
+      <main className="flex flex-1 items-center justify-center py-8">
+        <Container className="flex justify-center">
+          <div className="w-full max-w-md">
         <Card>
           <CardHeader>
             <CardTitle>Welcome back</CardTitle>
@@ -88,6 +90,7 @@ function LoginPage() {
                   <Input
                     id="username"
                     type="text"
+                    placeholder="Enter your username"
                     required
                     minLength={3}
                     value={username}
@@ -101,6 +104,7 @@ function LoginPage() {
                     <InputGroupInput
                       id="password"
                       type={showPassword ? 'text' : 'password'}
+                      placeholder="Enter your password"
                       required
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
@@ -142,7 +146,8 @@ function LoginPage() {
             </p>
           </CardFooter>
         </Card>
-        </div>
+          </div>
+        </Container>
       </main>
     </div>
   )

@@ -21,6 +21,7 @@ import { Separator } from '#/components/ui/separator'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '#/components/ui/tabs'
 import { Textarea } from '#/components/ui/textarea'
 import { formatDisplayDate } from '#/lib/date'
+import { isVideoUrl } from '#/lib/media'
 
 interface EntryFormProps {
   date: string
@@ -42,8 +43,12 @@ export function EntryForm({
   onSave,
 }: EntryFormProps) {
   const [content, setContent] = useState(initialContent)
-  const [images, setImages] = useState<string[]>(initialImages)
-  const [videos, setVideos] = useState<string[]>([])
+  const [images, setImages] = useState<string[]>(() =>
+    initialImages.filter((src) => !isVideoUrl(src)),
+  )
+  const [videos, setVideos] = useState<string[]>(() =>
+    initialImages.filter((src) => isVideoUrl(src)),
+  )
   const [error, setError] = useState<string | null>(null)
 
   function handleSubmit(event: React.FormEvent) {
@@ -70,8 +75,8 @@ export function EntryForm({
           </div>
           <CardDescription>
             {isEdit
-              ? 'Update your journal entry and photos for this day.'
-              : 'Write about your day and attach any photos.'}
+              ? 'Update your journal entry, photos, and videos for this day.'
+              : 'Write about your day and attach any photos or videos.'}
           </CardDescription>
         </CardHeader>
 

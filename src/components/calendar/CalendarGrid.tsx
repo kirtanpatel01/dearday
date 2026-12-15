@@ -37,15 +37,22 @@ export function CalendarGrid({
       </div>
 
       <div className="grid grid-cols-7 gap-1.5 sm:gap-2.5">
-        {cells.map((cell) => (
-          <CalendarDayCell
-            key={cell.isoDate}
-            cell={cell}
-            entry={entryByDate.get(cell.isoDate)}
-            onSelectEmptyDate={onSelectEmptyDate}
-            onSelectEntry={onSelectEntry}
-          />
-        ))}
+        {isLoading
+          ? cells.map((cell) => (
+              <Skeleton
+                key={cell.isoDate}
+                className="h-20 w-full rounded-xl sm:h-28 md:h-32"
+              />
+            ))
+          : cells.map((cell) => (
+              <CalendarDayCell
+                key={cell.isoDate}
+                cell={cell}
+                entry={entryByDate.get(cell.isoDate)}
+                onSelectEmptyDate={onSelectEmptyDate}
+                onSelectEntry={onSelectEntry}
+              />
+            ))}
       </div>
     </div>
   )
