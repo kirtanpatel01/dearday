@@ -96,8 +96,8 @@ function LandingPage() {
           </div>
 
           {/* Visual Preview Card */}
-          <Card className="overflow-hidden border-border/80 shadow-lg">
-            <CardHeader className="border-b bg-muted/30 pb-4">
+          <Card className="overflow-hidden shadow-lg">
+            <CardHeader className="bg-muted/30 pb-4">
               <div className="flex items-center justify-between">
                 <div>
                   <CardTitle className="text-base">December 2026</CardTitle>
@@ -111,12 +111,12 @@ function LandingPage() {
                 {PREVIEW_DAYS.map((item) => (
                   <div
                     key={item.day}
-                    className={`flex flex-col items-center justify-between rounded-lg border p-2 text-xs ${
+                    className={`flex flex-col items-center justify-between rounded-lg p-2 text-xs ${
                       item.isToday
-                        ? 'border-primary bg-primary/10 font-semibold text-primary'
+                        ? 'bg-primary/10 font-semibold text-primary ring-1 ring-primary/30'
                         : item.hasEntry
-                          ? 'border-border bg-card text-foreground'
-                          : 'border-border/50 bg-muted/20 text-muted-foreground'
+                          ? 'bg-muted/60 text-foreground'
+                          : 'bg-muted/25 text-muted-foreground'
                     }`}
                   >
                     <span>{item.day}</span>
@@ -129,7 +129,7 @@ function LandingPage() {
                 ))}
               </div>
 
-              <div className="rounded-xl border bg-muted/25 p-4">
+              <div className="rounded-xl bg-muted/35 p-4">
                 <div className="mb-2 flex items-center justify-between text-xs text-muted-foreground">
                   <span className="font-medium text-foreground">
                     Tuesday, December 15

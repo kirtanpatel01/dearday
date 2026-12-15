@@ -121,7 +121,7 @@ export function ImageUploadGrid({
             {images.map((src, index) => (
               <div
                 key={`upload-${index}`}
-                className="group relative overflow-hidden rounded-md border bg-muted"
+                className="group relative overflow-hidden rounded-md bg-muted"
               >
                 <AspectRatio ratio={1}>
                   <img

@@ -33,7 +33,7 @@ export function UserAvatar({
       <img
         src={src}
         alt={`${name} avatar`}
-        className={cn('shrink-0 border object-cover', sizeClass, className)}
+        className={cn('shrink-0 object-cover', sizeClass, className)}
       />
     )
   }
@@ -41,7 +41,7 @@ export function UserAvatar({
   return (
     <div
       className={cn(
-        'flex shrink-0 items-center justify-center border bg-primary/10 font-semibold text-primary',
+        'flex shrink-0 items-center justify-center bg-primary/10 font-semibold text-primary',
         sizeClass,
         className,
       )}

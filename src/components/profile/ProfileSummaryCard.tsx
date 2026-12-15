@@ -52,10 +52,10 @@ export function ProfileSummaryCard({
               <img
                 src={avatarUrl}
                 alt={`${displayName} avatar`}
-                className="size-16 rounded-xl border object-cover"
+                className="size-16 rounded-xl object-cover"
               />
             ) : (
-              <div className="flex size-16 items-center justify-center rounded-xl border bg-primary/10 text-lg font-semibold text-primary">
+              <div className="flex size-16 items-center justify-center rounded-xl bg-primary/10 text-lg font-semibold text-primary">
                 {initials}
               </div>
             )}

@@ -1,10 +1,11 @@
-import { ImageIcon, PlusIcon } from 'lucide-react'
+import { ImageIcon, PlusIcon, VideoIcon } from 'lucide-react'
 
 import { Badge } from '#/components/ui/badge'
 import { Button } from '#/components/ui/button'
 import type { Entry } from '#/db/schema'
 import type { CalendarCell } from '#/lib/date'
 import { MONTH_NAMES } from '#/lib/date'
+import { isVideoUrl } from '#/lib/media'
 import { cn } from '#/lib/utils'
 
 interface CalendarDayCellProps {
@@ -48,9 +49,9 @@ export function CalendarDayCell({
         variant="ghost"
         onClick={() => onSelectEmptyDate(cell.isoDate)}
         className={cn(
-          'group flex h-20 w-full flex-col items-start justify-between rounded-xl border border-border/60 bg-card/50 p-1.5 font-normal transition-all hover:border-primary/40 hover:bg-accent/40 hover:shadow-xs sm:h-28 sm:p-2.5 md:h-32',
-          !cell.isCurrentMonth && 'border-transparent bg-muted/25 opacity-60',
-          cell.isToday && 'border-primary/50 bg-primary/5 ring-1 ring-primary/20',
+          'group flex h-20 w-full flex-col items-start justify-between rounded-xl bg-muted/35 p-1.5 font-normal transition-all hover:bg-accent/50 sm:h-28 sm:p-2.5 md:h-32',
+          !cell.isCurrentMonth && 'bg-muted/15 opacity-55',
+          cell.isToday && 'bg-primary/5 ring-1 ring-primary/30',
         )}
       >
         <div className="flex w-full items-center justify-between">
@@ -66,24 +67,35 @@ export function CalendarDayCell({
     )
   }
 
+  const imageCount = entry.images.filter((src) => !isVideoUrl(src)).length
+  const videoCount = entry.images.filter((src) => isVideoUrl(src)).length
+
   return (
     <button
       type="button"
       onClick={() => onSelectEntry(entry)}
       className={cn(
-        'group flex h-20 w-full flex-col justify-between gap-1.5 rounded-xl border border-border bg-card p-1.5 text-left shadow-xs transition-all hover:border-primary/50 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-28 sm:p-2.5 md:h-32',
+        'group flex h-20 w-full flex-col justify-between gap-1.5 rounded-xl bg-primary/[0.06] p-1.5 text-left ring-1 ring-primary/25 transition-all hover:bg-primary/[0.11] hover:shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-28 sm:p-2.5 md:h-32',
         !cell.isCurrentMonth && 'bg-muted/30 opacity-75',
-        cell.isToday && 'border-primary/60 bg-primary/5 ring-1 ring-primary/20',
+        cell.isToday && 'bg-primary/15 ring-1 ring-primary/60',
       )}
     >
       <div className="flex w-full items-center justify-between gap-1">
         {dayNumberBadge}
-        {entry.images.length > 0 && (
-          <Badge variant="secondary">
-            <ImageIcon className="size-3" />
-            <span>{entry.images.length}</span>
-          </Badge>
-        )}
+        <div className="flex items-center gap-1">
+          {imageCount > 0 && (
+            <Badge variant="secondary">
+              <ImageIcon className="size-3" />
+              <span>{imageCount}</span>
+            </Badge>
+          )}
+          {videoCount > 0 && (
+            <Badge variant="secondary">
+              <VideoIcon className="size-3" />
+              <span>{videoCount}</span>
+            </Badge>
+          )}
+        </div>
       </div>
 
       <div className="flex w-full justify-center sm:hidden">

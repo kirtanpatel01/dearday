@@ -122,7 +122,7 @@ export function VideoUploadGrid({
             {videos.map((src, index) => (
               <div
                 key={`${src}-${index}`}
-                className="group relative overflow-hidden rounded-md border bg-muted"
+                className="group relative overflow-hidden rounded-md bg-muted"
               >
                 <AspectRatio ratio={4 / 3}>
                   <video

@@ -190,7 +190,7 @@ export function CalendarSharingCard({ userId }: CalendarSharingCardProps) {
             <div className="space-y-3">
               <p className="text-sm font-medium">People you invited</p>
               {outgoing.length === 0 ? (
-                <p className="rounded-lg border border-dashed p-4 text-center text-sm text-muted-foreground">
+                <p className="rounded-lg bg-muted/35 p-4 text-center text-sm text-muted-foreground">
                   You haven&apos;t shared your calendar with anyone yet.
                 </p>
               ) : (
@@ -198,7 +198,7 @@ export function CalendarSharingCard({ userId }: CalendarSharingCardProps) {
                   {outgoing.map((item) => (
                     <div
                       key={item.shareId}
-                      className="flex items-center justify-between gap-2 rounded-lg border px-3 py-2"
+                      className="flex items-center justify-between gap-2 rounded-lg bg-muted/35 px-3 py-2"
                     >
                       <div className="flex items-center gap-2.5">
                         <UserAvatar
@@ -226,7 +226,7 @@ export function CalendarSharingCard({ userId }: CalendarSharingCardProps) {
 
           <TabsContent value="incoming" className="mt-4">
             {incoming.length === 0 ? (
-              <p className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">
+              <p className="rounded-lg bg-muted/35 p-6 text-center text-sm text-muted-foreground">
                 No pending calendar sharing requests.
               </p>
             ) : (
@@ -270,7 +270,7 @@ export function CalendarSharingCard({ userId }: CalendarSharingCardProps) {
 
           <TabsContent value="shared" className="mt-4">
             {sharedWithMe.length === 0 ? (
-              <p className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">
+              <p className="rounded-lg bg-muted/35 p-6 text-center text-sm text-muted-foreground">
                 No one has shared their calendar with you yet.
               </p>
             ) : (

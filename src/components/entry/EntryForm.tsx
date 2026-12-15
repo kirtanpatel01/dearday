@@ -102,7 +102,7 @@ export function EntryForm({
                 <TabsTrigger value="images">Images</TabsTrigger>
                 <TabsTrigger value="videos">Videos</TabsTrigger>
               </TabsList>
-              <TabsContent value="images">
+              <TabsContent value="images" forceMount className="data-[state=inactive]:hidden">
                 <ImageUploadGrid
                   images={images}
                   onAddImages={(newImages) =>
@@ -113,7 +113,7 @@ export function EntryForm({
                   }
                 />
               </TabsContent>
-              <TabsContent value="videos">
+              <TabsContent value="videos" forceMount className="data-[state=inactive]:hidden">
                 <VideoUploadGrid
                   videos={videos}
                   onAddVideos={(newVideos) =>
